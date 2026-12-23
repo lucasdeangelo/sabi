@@ -1,0 +1,17 @@
+# Keep secrets, local state and other services out of the app image.
+.git
+node_modules
+.next
+coverage
+*.tsbuildinfo
+.env*
+!.env.example
+bot
+mobile
+deploy
+docs
+tests
+supabase/.temp
+supabase/.branches
+.vercel
+.claude

@@ -1,0 +1,15 @@
+# Horários de América/São Paulo (TZ do contêiner).
+# Busca de conteúdos pedidos.
+* * * * * /usr/local/bin/tarefa.sh fila
+# Fecha campeonatos que terminaram.
+*/10 * * * * /usr/local/bin/tarefa.sh campeonatos
+# Limpa cache e fila; libera gerações paradas.
+17 * * * * /usr/local/bin/tarefa.sh limpeza
+# Reconfere links antigos.
+40 * * * * /usr/local/bin/tarefa.sh links
+# Recalcula a nota dos conteúdos.
+10 4 * * * /usr/local/bin/tarefa.sh ranking
+# Fecha a semana anterior das ranqueadas. Roda todo dia: só a primeira vez na semana conta, e uma segunda-feira com o servidor desligado não se perde.
+5 0 * * * /usr/local/bin/tarefa.sh semana
+# Backup em ./backups.
+30 3 * * * /usr/local/bin/backup.sh
