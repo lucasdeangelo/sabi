@@ -35,7 +35,8 @@ async function origem(): Promise<string> {
 async function lembrarSessao(manter: boolean) {
   const c = await cookies();
   if (manter) c.delete("sf-sessao");
-  else c.set("sf-sessao", "curta", { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/" });
+  // Pela rede local o app chega por HTTP, e o navegador recusaria um cookie "secure".
+  else c.set("sf-sessao", "curta", { httpOnly: true, sameSite: "lax", secure: (await headers()).get("x-forwarded-proto") === "https", path: "/" });
 }
 
 function traduzir(codigo: string | undefined): string {

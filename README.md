@@ -83,6 +83,25 @@ cadastre `APP_URL/auth/confirm` nas URLs permitidas do Supabase Auth. Copie tamb
 `supabase/templates/confirmation.html` e `recovery.html` para Authentication > Email Templates: os links deles
 levam a essa rota, e os modelos padrão do Supabase não.
 
+### Nesta máquina, com o banco local
+
+Serve para usar o app na rede de casa antes de ter o banco online. Com `npm run db:start` rodando, preencha no
+`deploy/.env`:
+
+| Variável | Valor |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | `http://host.docker.internal:55421` |
+| chaves do Supabase | as que `npx supabase status` mostra |
+| `APP_URL` | `http://<IP desta máquina>:8081` |
+| `SUPABASE_DB_URL` | `postgresql://postgres:postgres@host.docker.internal:55422/postgres` (backup diário em `deploy/backups`) |
+
+O banco é o mesmo do desenvolvimento: **`npm run db:reset` apaga as contas de quem usa o app.** Não abra este modo
+para a internet: o Supabase local usa senhas padrão, iguais em toda instalação.
+
+Para atualizar: `git pull` e, em `deploy`, `docker compose up -d --build`.
+
+### Com o banco online
+
 No Supabase, use a chave secreta nova (`sb_secret_…`) em `SUPABASE_SERVICE_ROLE_KEY` e ligue **Enable IP address
 forwarding** em Authentication > Rate Limits. Sem isso, o limite de tentativas de login é um só para todos os
 alunos, e uma pessoa mal-intencionada consegue bloquear a entrada dos outros.

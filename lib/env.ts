@@ -1,9 +1,12 @@
 import { z } from "zod";
 
+// host.docker.internal: o app no Docker falando com o Supabase local da mesma máquina.
+const HTTP_LOCAL = ["localhost", "127.0.0.1", "host.docker.internal"];
+
 const publicEnvSchema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.url().refine((value) => {
     const url = new URL(value);
-    return url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname));
+    return url.protocol === "https:" || (url.protocol === "http:" && HTTP_LOCAL.includes(url.hostname));
   }, "Use HTTPS ou HTTP local."),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
 });
