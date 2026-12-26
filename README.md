@@ -54,7 +54,7 @@ npm run build
 - O gabarito não sai pela API do aluno. No simulado e no campeonato, a correção só aparece no fim.
 - O Sabi não recebe nome nem e-mail. Limites por aluno em `lib/domain/limites.ts`.
 - Links de alunos são abertos com bloqueio de endereços da rede interna (`lib/server/baixar.ts`).
-- Trilha criada ou importada é privada. Só quem recebe o convite entra.
+- Trilha criada ou importada é privada: só quem recebe o convite entra. Com `TRILHAS_ABERTAS=1`, ela aparece em Explorar para todas as contas ao ser salva.
 - Questões de campeonato aberto ficam fora da prática e dos simulados, e o Sabi não responde durante a prova.
 - Simulado paga moedas uma vez por dia. O descanso guarda a sequência por até 14 dias e não recupera a já perdida.
 - Idade mínima de 13 anos, conferida no cadastro, na primeira entrada e no banco.
@@ -94,6 +94,7 @@ Serve para usar o app na rede de casa antes de ter o banco online. Com `npm run 
 | chaves do Supabase | as que `npx supabase status` mostra |
 | `APP_URL` | `http://<IP desta máquina>:8081` |
 | `SUPABASE_DB_URL` | `postgresql://postgres:postgres@host.docker.internal:55422/postgres` (backup diário em `deploy/backups`) |
+| `TRILHAS_ABERTAS` | `1` para as pessoas da casa verem as trilhas umas das outras |
 
 O banco é o mesmo do desenvolvimento: **`npm run db:reset` apaga as contas de quem usa o app.** Não abra este modo
 para a internet: o Supabase local usa senhas padrão, iguais em toda instalação.

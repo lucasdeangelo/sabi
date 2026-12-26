@@ -20,6 +20,8 @@ export function getServerEnv(): ServerEnv {
   return lido.data;
 }
 
+export const trilhasAbertas = () => getServerEnv().TRILHAS_ABERTAS === "1";
+
 export function requireServerEnv<K extends keyof ServerEnv>(key: K): NonNullable<ServerEnv[K]> {
   const value = getServerEnv()[key];
   if (!value) throw new ConfigurationError(key);

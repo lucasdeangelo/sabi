@@ -21,6 +21,8 @@ export const serverEnvSchema = publicEnvSchema.extend({
   YOUTUBE_KEY: opcional,
   OPENALEX_KEY: opcional,
   USER_AGENT: opcional,
+  /** "1": trilha salva aparece em Explorar para todas as contas (uso em casa). */
+  TRILHAS_ABERTAS: opcional,
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

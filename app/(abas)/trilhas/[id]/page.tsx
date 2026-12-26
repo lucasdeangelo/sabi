@@ -60,7 +60,7 @@ export default async function Trilha({ params }: PageProps<"/trilhas/[id]">) {
             {t.minha && t.trilha.codigo_convite && <Copiar texto={`${getServerEnv().APP_URL ?? ""}/convite/${t.trilha.codigo_convite}`} className="flex h-[54px] items-center justify-center gap-2 rounded-xl border border-linha font-titulo font-semibold text-agua">Copiar link para compartilhar</Copiar>}
             {t.minha && t.modulos[0] && <LinkBotao href={`/trilhas/${t.trilha.id}/modulo/${t.modulos[0].id}`} variante="claro">Editar módulos e tópicos</LinkBotao>}
             {t.minha && <Formulario acao={renomearTrilha.bind(null, t.trilha.id)} className="flex flex-col gap-2"><label className="flex flex-col gap-1.5 text-sm font-semibold">Nome da trilha<input name="titulo" className="campo" defaultValue={t.trilha.titulo} required maxLength={120} /></label><Enviar variante="claro">Salvar nome</Enviar></Formulario>}
-            {t.minha && <BotaoAcao acao={apagarTrilha.bind(null, t.trilha.id)} variante="perigo" passagem="abas" confirmar="Apagar esta trilha para sempre? Quem entrou por convite também perde o acesso.">Apagar trilha</BotaoAcao>}
+            {t.minha && <BotaoAcao acao={apagarTrilha.bind(null, t.trilha.id)} variante="perigo" passagem="abas" confirmar="Apagar esta trilha para sempre? Quem entrou nela também perde o acesso.">Apagar trilha</BotaoAcao>}
             {t.inscricao && !t.minha && <BotaoAcao acao={sairDaTrilha.bind(null, t.trilha.id)} variante="perigo" passagem="abas" confirmar="Tirar esta trilha da sua lista? Seu progresso fica guardado.">Sair desta trilha</BotaoAcao>}
           </div>
         </Folha>

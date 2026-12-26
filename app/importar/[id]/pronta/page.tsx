@@ -18,7 +18,7 @@ export default async function Importada({ params }: PageProps<"/importar/[id]/pr
       <div className="flex h-14 items-center"><Voltar href="/inicio" fechar /></div>
       <div className="mt-6 text-center"><Festa /><h1 className="titulo mt-6 text-[28px]">Trilha importada</h1><p className="mx-auto mt-2 max-w-[310px] leading-relaxed text-texto">{t.trilha.titulo} já está no seu Início, organizada no formato do Saber Fácil.</p></div>
       <div className="mt-6"><Numeros itens={[{ valor: t.modulos.length, rotulo: "módulos", cor: "text-agua" }, { valor: t.conteudos, rotulo: "conteúdos", cor: "text-coral-texto" }, { valor: t.questoes, rotulo: "questões", cor: "text-roxo" }]} /></div>
-      <p className="mt-4 text-center text-sm leading-snug text-texto">Só você vê esta trilha. Dá para compartilhar depois, pelo menu da trilha. Buscas e gabaritos pedidos chegam nos próximos minutos.</p>
+      <p className="mt-4 text-center text-sm leading-snug text-texto">{t.trilha.publica ? "As outras contas já podem entrar nela por Explorar." : "Só você vê esta trilha. Dá para compartilhar depois, pelo menu da trilha."} Buscas e gabaritos pedidos chegam nos próximos minutos.</p>
     </Tela>
   );
 }

@@ -10,6 +10,7 @@ import { carregarTrilha, exigirId } from "@/lib/dados/trilha";
 import { diasEntre, hoje } from "@/lib/domain/datas";
 import { contar, lerTrilha } from "@/lib/domain/importador";
 import { IMPORTACOES_DIA, LIMITES_IA, TRILHAS_IA_MES } from "@/lib/domain/limites";
+import { trilhasAbertas } from "@/lib/env.server";
 import { textoDoArquivo } from "@/lib/server/arquivos";
 import { completarImportacao, conferirImportacao, executarCriacao, gravarImportacao, parou, type PedidoIA, type PedidoImportado } from "@/lib/server/geracao";
 import { ErroIA, iaLigada, mensagemDoErro } from "@/lib/server/ia";
@@ -105,7 +106,7 @@ export async function salvarTrilha(id: string): Promise<Resultado> {
   if (!g || !g.trilha_id || !["pronta", "salva"].includes(g.status)) return { erro: "A trilha ainda não está pronta." };
   const p = g.pedido as unknown as PedidoIA;
   const admin = createAdminClient();
-  const { error } = await admin.from("trilha").update({ situacao: "pronta" }).eq("id", g.trilha_id).eq("criada_por", aluno.id);
+  const { error } = await admin.from("trilha").update({ situacao: "pronta", publica: trilhasAbertas() }).eq("id", g.trilha_id).eq("criada_por", aluno.id);
   if (error) return FALHA;
   await matricular(aluno.id, g.trilha_id, p.minutos, p.prova);
   await admin.from("geracao").update({ status: "salva" }).eq("id", id);
@@ -224,7 +225,7 @@ export async function concluirImportacao(id: string, _: Resultado, f: FormData):
   if (!reservada?.length) redirect(`/importar/${id}/pronta`);
   try {
     const r = await gravarImportacao(aluno.id, g.pedido as unknown as PedidoImportado, { publico, trocarQuebrados: f.get("trocar") === "on", completar: f.get("completar") === "on", buscar: f.get("buscar") === "on" });
-    await admin.from("trilha").update({ situacao: "pronta" }).eq("id", r.trilha);
+    await admin.from("trilha").update({ situacao: "pronta", publica: trilhasAbertas() }).eq("id", r.trilha);
     await matricular(aluno.id, r.trilha);
     await admin.from("geracao").update({ trilha_id: r.trilha }).eq("id", id);
     after(() => completarImportacao(aluno.id, r, publico).catch((e) => console.error("completar importação", (e as Error).message)));

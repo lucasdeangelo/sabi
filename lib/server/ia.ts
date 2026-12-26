@@ -80,15 +80,16 @@ Pedido do aluno:
     ajuste ? `\n\nPlano atual:\n<dados>${ajuste.plano}</dados>\nMude só o necessário para atender este ajuste pedido pelo aluno:\n<dados>${ajuste.pedido}</dados>` : ""}
 
 Regras: de 2 a 10 módulos e de 2 a 6 tópicos por módulo, do básico ao nível do objetivo, com pré-requisitos antes. O total de minutos precisa caber no tempo disponível. Assuntos que o aluno já domina entram só como revisão, no fim.`;
-  const r = await cliente().beta.messages.parse({
+  // Um plano de 60 tópicos passa de 16 mil tokens; acima disso o SDK exige stream.
+  const r = await cliente().beta.messages.stream({
     model: MODELO_PLANO,
-    max_tokens: 16_000,
+    max_tokens: 32_000,
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     system: REGRAS,
     messages: [{ role: "user", content: texto }],
     output_config: { effort: "medium", format: betaZodOutputFormat(planoSchema) },
-  });
+  }).finalMessage();
   const plano = conferir(r);
   plano.modulos = plano.modulos.slice(0, 12).map((m) => ({ ...m, topicos: m.topicos.slice(0, 8) })).filter((m) => m.topicos.length);
   if (!plano.modulos.length) throw new ErroIA("O Sabi não conseguiu montar um plano com esse pedido. Conte um pouco mais do que precisa estudar.");

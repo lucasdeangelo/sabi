@@ -15,7 +15,7 @@ export type PedidoIA = Pedido & { questoes: boolean; resumo?: string };
 export type PedidoImportado = { origem: "texto" | "arquivo"; nome: string; trilha: TrilhaImportada; links: Record<string, EstadoLink> };
 
 /** Sem notícia por este tempo, a geração parou (servidor reiniciado, por exemplo). */
-export const PARADA_MS = 6 * 60_000;
+export const PARADA_MS = 12 * 60_000;
 export const parou = (g: { status: string; atualizado_em: string }) => g.status === "trabalhando" && Date.now() - Date.parse(g.atualizado_em) > PARADA_MS;
 
 const anotar = async (id: string, m: Mudanca) => {

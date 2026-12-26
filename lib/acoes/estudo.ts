@@ -158,7 +158,7 @@ export async function abrirBau(trilhaId: string, moduloId: string): Promise<Resu
   const t = await carregarTrilha(trilhaId);
   const m = t.modulos.find((x) => x.id === moduloId);
   if (!m?.completo) return { erro: "Conclua todos os tópicos do módulo para abrir." };
-  // Trilha própria não paga moedas: daria para criar módulos vazios só para ganhar.
+  // Trilha privada não paga moedas: daria para criar módulos vazios só para ganhar.
   const moedas = t.trilha.publica ? BAU.moedas : 0;
   const { error } = await createAdminClient().rpc("recompensar", { p_usuario: aluno.id, p_chave: `modulo:${m.id}`, p_xp: 0, p_moedas: moedas });
   if (error) return FALHA;
